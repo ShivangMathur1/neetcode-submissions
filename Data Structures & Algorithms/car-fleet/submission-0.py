@@ -1,0 +1,13 @@
+class Solution:
+    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
+        cars = list(zip(position,speed))
+        cars.sort(reverse=True)
+        stack = []
+
+        for p, s in cars:
+            time = (target - p) / s
+            # print(time)
+            if not stack or stack[-1] < time:
+                stack.append(time)
+        # print(stack)
+        return len(stack)
